@@ -15,19 +15,21 @@ permissions:
 
 jobs:
   atualizar:
-    runs-on: ubuntu-latest
+    # Fixado no Ubuntu 24.04: em 13/11/2026 o "ubuntu-latest" passou a ser o 26.04
+    # e a instalação do Playwright começou a falhar lá.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
 
     steps:
       - name: Baixar repositório
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           fetch-depth: 0
           ref: main
 
       - name: Instalar Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -51,7 +53,7 @@ jobs:
 
   deploy:
     needs: atualizar
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     environment:
       name: github-pages
@@ -59,7 +61,7 @@ jobs:
 
     steps:
       - name: Baixar repositório
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: main
 
